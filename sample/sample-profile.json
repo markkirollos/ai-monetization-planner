@@ -1,0 +1,10 @@
+{
+  "name": "Sample Kitchen",
+  "niche": "food",
+  "market": "MIXED",
+  "gulfShare": 0.35,
+  "language": "ar",
+  "platforms": { "instagram": 28000, "tiktok": 65000, "youtube": 4500, "facebook": 12000, "x": 0 },
+  "postsPerWeek": 4,
+  "formats": ["reels", "stories", "video"]
+}

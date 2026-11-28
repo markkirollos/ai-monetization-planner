@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مخطّط الربح من المحتوى — AI Monetization Planner</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f5f7;color:#1c2333;line-height:1.7}
+.page{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+.topbar{background:linear-gradient(135deg,#14213d,#274690);color:#fff;border-radius:18px;padding:26px 30px;margin-bottom:22px}
+.topbar h1{font-size:24px}
+.topbar p{opacity:.85;font-size:14px;margin-top:4px}
+.card{background:#fff;border:1px solid #e3e6ee;border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.card h2{font-size:17px;color:#14213d;margin-bottom:14px;border-right:4px solid #fca311;padding-right:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{font-size:13px;font-weight:600;color:#444d66;display:block;margin-bottom:4px}
+input,select{width:100%;padding:9px 12px;border:1px solid #d5d9e4;border-radius:9px;font-size:14px;font-family:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid #fca311;border-color:#fca311}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.checks label{display:flex;align-items:center;gap:6px;background:#f4f5f7;border-radius:8px;padding:6px 12px;font-weight:400;cursor:pointer}
+.checks input{width:auto}
+.hint{font-size:12px;color:#7a8199;margin-top:3px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 0}
+button{cursor:pointer;border:none;border-radius:10px;padding:12px 26px;font-size:15px;font-weight:700;font-family:inherit}
+.primary{background:#fca311;color:#14213d}
+.primary:hover{background:#e8940a}
+.ghost{background:#eef0f5;color:#274690}
+.ghost:hover{background:#e0e3ec}
+#result{display:none}
+#preview{width:100%;height:640px;border:1px solid #e3e6ee;border-radius:14px;background:#fff}
+footer{font-size:12px;color:#7a8199;text-align:center;margin-top:26px;line-height:2}
+.err{color:#b3261e;font-size:13px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <h1>مخطّط الربح من المحتوى</h1>
+    <p>حوّل بروفايلك (نيتش، جمهور، منصات) لخطة فلوس واضحة: مسارات الربح المناسبة، الحسبة بالأرقام، وخطة أول 30 يوم. شغال أوفلاين بالكامل — بياناتك مبتسيبش جهازك.</p>
+  </div>
+
+  <div class="card">
+    <h2>١ · البروفايل</h2>
+    <div class="grid">
+      <div><label>اسم الحساب / البراند</label><input id="name" placeholder="مثال: Sample Kitchen"></div>
+      <div><label>النيتش</label><select id="niche">
+        <option value="food">أكل ووصفات</option><option value="travel">سفر ورحلات</option>
+        <option value="tech">تكنولوجيا</option><option value="beauty">جمال وعناية</option>
+        <option value="education">تعليم</option><option value="finance">فلوس وبيزنس</option>
+        <option value="fitness">فتنس وصحة</option><option value="comedy">كوميديا</option>
+        <option value="lifestyle" selected>لايف ستايل</option><option value="gaming">جيمينج</option>
+      </select></div>
+      <div><label>السوق الأساسي</label><select id="market">
+        <option value="EG" selected>مصر</option><option value="GULF">الخليج</option><option value="MIXED">مصر + الخليج</option>
+      </select></div>
+      <div id="gulfShareWrap" style="display:none"><label>نسبة الجمهور الخليجي تقريبًا</label>
+        <select id="gulfShare"><option value="0.2">حوالي 20%</option><option value="0.35" selected>حوالي 35%</option><option value="0.5">حوالي 50%</option></select>
+      </div>
+      <div><label>لغة المحتوى</label><select id="language">
+        <option value="ar" selected>عربي</option><option value="en">إنجليزي</option><option value="both">الاتنين</option>
+      </select></div>
+      <div><label>بوستات في الأسبوع</label><input id="ppw" type="number" min="1" max="30" value="4"></div>
+      <div><label>تاريخ بداية الخطة</label><input id="startDate" type="date"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>٢ · المنصات والمتابعين</h2>
+    <div class="grid">
+      <div><label>Instagram</label><input id="p_instagram" type="number" min="0" value="0"></div>
+      <div><label>TikTok</label><input id="p_tiktok" type="number" min="0" value="0"></div>
+      <div><label>YouTube</label><input id="p_youtube" type="number" min="0" value="0"></div>
+      <div><label>Facebook</label><input id="p_facebook" type="number" min="0" value="0"></div>
+      <div><label>X (تويتر)</label><input id="p_x" type="number" min="0" value="0"></div>
+    </div>
+    <p class="hint">سيب اللي مش عليه بصفر. المتابعين الحقيقيين المتفاعلين أهم من الرقم الكبير.</p>
+  </div>
+
+  <div class="card">
+    <h2>٣ · نوع المحتوى اللي بتعمله</h2>
+    <div class="checks">
+      <label><input type="checkbox" id="f_reels" checked> ريلز / فيديوهات قصيرة</label>
+      <label><input type="checkbox" id="f_video"> فيديوهات طويلة</label>
+      <label><input type="checkbox" id="f_carousel"> كاروسيل / بوستات</label>
+      <label><input type="checkbox" id="f_stories" checked> ستوريز</label>
+      <label><input type="checkbox" id="f_live"> لايف</label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="go">ولّد الخطة</button>
+      <button class="ghost" id="sample">جرّب مثال جاهز</button>
+    </div>
+    <p class="err" id="err"></p>
+  </div>
+
+  <div id="result">
+    <div class="card">
+      <h2>النتيجة</h2>
+      <div class="actions" style="margin-bottom:14px">
+        <button class="primary" id="dlPlan">نزّل الخطة (HTML)</button>
+        <button class="ghost" id="dlCsv">نزّل ملف المتابعة (CSV)</button>
+      </div>
+      <iframe id="preview" title="معاينة الخطة"></iframe>
+    </div>
+  </div>
+
+  <footer>
+    كل الأرقام تقديرات إرشادية من متوسطات سوق مصر والخليج، قابلة للتعديل من ملف market-data.js · الأداة شغالة أوفلاين 100% — مفيش سيرفر ولا حسابات ولا API مدفوع<br>
+    <span style="direction:ltr;display:inline-block">AI Monetization Planner · MIT License</span>
+  </footer>
+</div>
+<script src="market-data.js"></script>
+<script src="engine.js"></script>
+<script src="render.js"></script>
+<script src="llm-hook.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
